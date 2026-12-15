@@ -62,7 +62,7 @@ contract CrowdFund {
         uint256 balance = balances[msg.sender];
         balances[msg.sender] = 0;
 
-        (bool success,) = msg.sender.call{value: balance}("");
+        (bool success, ) = msg.sender.call{ value: balance }("");
         if (!success) revert WithdrawTransferFailed(msg.sender, balance);
     }
 
@@ -70,7 +70,7 @@ contract CrowdFund {
         if (block.timestamp <= deadline) revert TooEarly(deadline, block.timestamp);
 
         if (address(this).balance >= threshold) {
-            fundingRecipient.complete{value: address(this).balance}();
+            fundingRecipient.complete{ value: address(this).balance }();
         } else {
             openToWithdraw = true;
         }
